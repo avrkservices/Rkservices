@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RKservices – Libérez-vous des formalités, on s'en occupe !</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2a4a;
+    --navy-deep: #0d1b2e;
+    --teal: #2abfbf;
+    --teal-light: #3dd6c8;
+    --red: #e63030;
+    --white: #f0f6fc;
+    --gray: #8a9bb0;
+    --card-bg: #162440;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background: var(--navy-deep); color: var(--white); font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+
+  header {
+    position: relative;
+    background: linear-gradient(135deg, #0d1b2e 0%, #1a3055 60%, #0f2540 100%);
+    padding: 50px 24px 64px;
+    text-align: center;
+    overflow: hidden;
+  }
+  header::before {
+    content:''; position:absolute; top:-100px; right:-100px;
+    width:350px; height:350px; border-radius:50%;
+    background: radial-gradient(circle, rgba(42,191,191,0.18) 0%, transparent 70%);
+  }
+  header::after {
+    content:''; position:absolute; bottom:-80px; left:-80px;
+    width:300px; height:300px; border-radius:50%;
+    background: radial-gradient(circle, rgba(230,48,48,0.1) 0%, transparent 70%);
+  }
+
+  .logo-wrap {
+    display: flex; align-items: center; justify-content: center;
+    gap: 18px; margin-bottom: 16px; position: relative; z-index:1;
+  }
+  .logo-icon {
+    width: 70px; height: 70px;
+    background: linear-gradient(135deg, var(--teal), #178a8a);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 40px rgba(42,191,191,0.45);
+    flex-shrink: 0;
+  }
+  .logo-icon svg { width: 38px; height: 38px; }
+  .logo-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 7vw, 3.6rem);
+    font-weight: 900; color: #fff;
+    letter-spacing: -1px; line-height: 1;
+  }
+  .logo-text .tagline {
+    font-size: 0.78rem; color: var(--teal-light);
+    letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 600; margin-top: 5px;
+  }
+  .slogan {
+    position: relative; z-index:1;
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    color: #cde0f0; font-style: italic;
+    margin: 18px auto 30px; max-width: 520px; line-height: 1.6;
+  }
+  .slogan span { color: var(--teal-light); font-weight: 700; }
+
+  .hero-btns {
+    display: flex; gap: 12px; justify-content: center;
+    flex-wrap: wrap; position: relative; z-index:1;
+  }
+  .btn-wa {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #25D366; color: #fff;
+    font-weight: 700; font-size: 0.95rem;
+    padding: 14px 26px; border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 4px 24px rgba(37,211,102,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-wa:hover { transform: translateY(-3px); box-shadow: 0 10px 35px rgba(37,211,102,0.55); }
+  .btn-fb {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #1877F2; color: #fff;
+    font-weight: 700; font-size: 0.95rem;
+    padding: 14px 26px; border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 4px 24px rgba(24,119,242,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-fb:hover { transform: translateY(-3px); box-shadow: 0 10px 35px rgba(24,119,242,0.55); }
+
+  .wave { display:block; width:100%; margin-top:-1px; }
+
+  .section-title { text-align: center; padding: 48px 24px 6px; }
+  .section-title .label {
+    display: inline-block; font-size: 0.72rem;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--teal); font-weight: 600; margin-bottom: 10px;
+  }
+  .section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    font-weight: 700; color: #fff;
+  }
+  .divider {
+    width: 55px; height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--red));
+    border-radius: 2px; margin: 14px auto 0;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 20px; padding: 36px 20px 16px;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 20px; overflow: hidden;
+    border: 1px solid rgba(42,191,191,0.1);
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    position: relative;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 55px rgba(0,0,0,0.45);
+    border-color: rgba(42,191,191,0.35);
+  }
+  .card-top {
+    padding: 26px 52px 22px 22px;
+    display: flex; align-items: flex-start; gap: 15px;
+  }
+  .card-icon {
+    width: 54px; height: 54px; border-radius: 15px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; flex-shrink: 0;
+  }
+  .ic-teal { background: rgba(42,191,191,0.13); }
+  .ic-red  { background: rgba(230,48,48,0.13); }
+  .ic-blue { background: rgba(24,119,242,0.13); }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: #fff; margin-bottom: 4px; line-height: 1.3;
+  }
+  .card-sub { font-size: 0.78rem; color: var(--gray); }
+
+  .card-arrow {
+    position: absolute; top: 26px; right: 18px;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(42,191,191,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--teal); font-size: 0.7rem;
+    transition: transform 0.35s, background 0.3s;
+  }
+  .card.open .card-arrow { transform: rotate(180deg); background: rgba(42,191,191,0.25); }
+  .card-sep { height:1px; background: rgba(42,191,191,0.1); margin: 0 22px; }
+  .card-detail {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.45s ease, padding 0.3s;
+    padding: 0 22px;
+  }
+  .card.open .card-detail { max-height: 500px; padding: 18px 22px 22px; }
+  .card-desc {
+    font-size: 0.88rem; color: #aec0d4;
+    line-height: 1.75; margin-bottom: 14px;
+  }
+  .detail-list { display:flex; flex-direction:column; gap:7px; margin-bottom:18px; }
+  .detail-item {
+    display:flex; align-items:flex-start; gap:9px;
+    font-size: 0.84rem; color: #cde0f0; line-height:1.5;
+  }
+  .detail-item::before { content:'▶'; font-size:0.5rem; color: var(--teal); flex-shrink:0; margin-top:5px; }
+
+  .card-btns { display:flex; gap:8px; flex-wrap:wrap; }
+  .cbtn-wa {
+    flex:1; min-width:130px;
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    background: #25D366; color:#fff;
+    font-size:0.82rem; font-weight:700;
+    padding: 11px 14px; border-radius: 12px;
+    text-decoration:none; transition: opacity 0.2s, transform 0.2s;
+  }
+  .cbtn-wa:hover { opacity:0.88; transform:translateY(-1px); }
+  .cbtn-fb {
+    flex:1; min-width:130px;
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    background: #1877F2; color:#fff;
+    font-size:0.82rem; font-weight:700;
+    padding: 11px 14px; border-radius: 12px;
+    text-decoration:none; transition: opacity 0.2s, transform 0.2s;
+  }
+  .cbtn-fb:hover { opacity:0.88; transform:translateY(-1px); }
+
+  /* MENTIONS LÉGALES DISCRÈTES EN BAS */
+  .mentions-section {
+    max-width: 900px; margin: 0 auto;
+    padding: 20px 24px 0;
+  }
+  .mentions-toggle {
+    background: none; border: none;
+    color: #3a5070; font-size: 0.75rem;
+    cursor: pointer; text-decoration: underline;
+    font-family: 'DM Sans', sans-serif;
+    padding: 0; margin: 0 auto; display: block;
+    transition: color 0.2s;
+  }
+  .mentions-toggle:hover { color: var(--teal); }
+  .mentions-content {
+    display: none;
+    background: rgba(42,191,191,0.04);
+    border: 1px solid rgba(42,191,191,0.12);
+    border-radius: 12px; padding: 16px 20px;
+    margin-top: 10px;
+    font-size: 0.78rem; color: #4a6a8a; line-height: 1.7;
+  }
+  .mentions-content.visible { display: block; }
+  .mentions-content strong { color: #6a8aaa; }
+
+  .contact-strip {
+    background: linear-gradient(135deg, #1a2f50, #0f1e35);
+    border-top: 1px solid rgba(42,191,191,0.15);
+    padding: 52px 24px;
+    text-align: center;
+    margin-top: 40px;
+  }
+  .contact-strip h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color:#fff; margin-bottom: 8px;
+  }
+  .contact-strip p { color: var(--gray); margin-bottom: 28px; font-size:0.95rem; }
+  .contact-items {
+    display: flex; flex-wrap:wrap;
+    gap:14px; justify-content:center; margin-bottom:30px;
+  }
+  .contact-item {
+    display:flex; align-items:center; gap:10px;
+    background: rgba(42,191,191,0.08);
+    border: 1px solid rgba(42,191,191,0.2);
+    border-radius: 12px; padding: 12px 20px;
+    font-size:0.9rem; color:#cde0f0; font-weight:500;
+    text-decoration:none; transition: background 0.2s;
+  }
+  .contact-item:hover { background: rgba(42,191,191,0.15); }
+
+  footer {
+    background: #080f1a;
+    text-align:center; padding:24px;
+    font-size:0.78rem; color:#4a6080;
+    line-height: 1.7;
+  }
+  footer span { color: var(--teal); }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(24px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .card { animation: fadeUp 0.5s ease both; }
+  .card:nth-child(1){animation-delay:0.05s}
+  .card:nth-child(2){animation-delay:0.1s}
+  .card:nth-child(3){animation-delay:0.15s}
+  .card:nth-child(4){animation-delay:0.2s}
+  .card:nth-child(5){animation-delay:0.25s}
+  .card:nth-child(6){animation-delay:0.3s}
+  .card:nth-child(7){animation-delay:0.35s}
+
+  @media(max-width:500px){
+    .logo-wrap { flex-direction:column; gap:10px; }
+    .hero-btns { flex-direction:column; align-items:center; }
+    .btn-wa, .btn-fb { width:100%; max-width:280px; justify-content:center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-wrap">
+    <div class="logo-icon">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="19" stroke="white" stroke-width="1.5" stroke-dasharray="4 2"/>
+        <rect x="8" y="26" width="5" height="8" rx="1.5" fill="white"/>
+        <rect x="15" y="20" width="5" height="14" rx="1.5" fill="white"/>
+        <rect x="22" y="14" width="5" height="20" rx="1.5" fill="white"/>
+        <rect x="29" y="8" width="5" height="26" rx="1.5" fill="#2abfbf"/>
+        <polyline points="10,24 17,18 24,12 34,6" stroke="#2abfbf" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <polygon points="34,6 28,7 33,11" fill="#2abfbf"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <h1>RKservices</h1>
+      <div class="tagline">Assistance Administrative &amp; Précomptable</div>
+    </div>
+  </div>
+  <div class="slogan">"<span>Libérez-vous des formalités,</span> on s'en occupe !"</div>
+  <div class="hero-btns">
+    <a class="btn-wa" href="https://wa.me/221786033526?text=Bonjour%20RKservices%2C%20je%20voudrais%20avoir%20des%20informations%20sur%20vos%20services." target="_blank">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+    <a class="btn-fb" href="https://www.facebook.com/share/19D6AxQTo8/" target="_blank">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      Notre Facebook
+    </a>
+  </div>
+</header>
+
+<svg class="wave" viewBox="0 0 1440 40" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <path d="M0,20 C360,40 1080,0 1440,20 L1440,40 L0,40 Z" fill="#0d1b2e"/>
+</svg>
+
+<!-- SERVICES -->
+<div class="section-title">
+  <div class="label">Ce que nous faisons</div>
+  <h2>Nos Services</h2>
+  <div class="divider"></div>
+</div>
+
+<div class="grid" id="servicesGrid"></div>
+
+<!-- MENTIONS LÉGALES DISCRÈTES (visibles seulement si on clique) -->
+<div class="mentions-section">
+  <button class="mentions-toggle" onclick="
+    const c = document.getElementById('mentionsContent');
+    c.classList.toggle('visible');
+    this.textContent = c.classList.contains('visible') ? '▲ Masquer les mentions légales' : '▼ Mentions légales';
+  ">▼ Mentions légales</button>
+  <div class="mentions-content" id="mentionsContent">
+    <strong>RKservices</strong> est un cabinet d'assistance administrative et précomptable. Nos services consistent en la collecte, l'organisation et la préparation de documents à destination de professionnels agréés.<br><br>
+    Conformément à la <strong>loi sénégalaise n° 2000-05 du 10 janvier 2000</strong>, les missions d'expertise comptable, de commissariat aux comptes, d'établissement et de certification d'états financiers sont réservées aux membres de l'<strong>ONECCA</strong> (Ordre National des Experts Comptables et Comptables Agréés du Sénégal).<br><br>
+    RKservices travaille en complémentarité avec des experts-comptables agréés pour toute mission nécessitant une habilitation professionnelle.
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-strip">
+  <h3>Contactez-nous</h3>
+  <p>Notre équipe est disponible pour répondre à toutes vos questions</p>
+  <div class="contact-items">
+    <a class="contact-item" href="tel:+221786033526">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2abfbf" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 0116 1.18 2 2 0 0118 3.18v3a2 2 0 01-1.44 1.94 16 16 0 000 7.76A2 2 0 0122 16.92z"/></svg>
+      78 603 35 26
+    </a>
+    <a class="contact-item" href="/cdn-cgi/l/email-protection#a9c8dfdbc2daccdbdfc0caccdae9cec4c8c0c587cac6c4">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2abfbf" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <span class="__cf_email__" data-cfemail="59382f2b322a3c2b2f303a3c2a193e34383035773a3634">[email&#160;protected]</span>
+    </a>
+    <a class="contact-item" href="https://www.facebook.com/share/19D6AxQTo8/" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      RKservices sur Facebook
+    </a>
+  </div>
+  <a class="btn-wa" href="https://wa.me/221786033526?text=Bonjour%20RKservices%2C%20je%20voudrais%20avoir%20des%20informations%20sur%20vos%20services." target="_blank" style="display:inline-flex;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Nous contacter sur WhatsApp
+  </a>
+</div>
+
+<footer>
+  © 2025 <span>RKservices</span> — Tous droits réservés &nbsp;|&nbsp; <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="751403071e061007031c161006351218141c195b161a18">[email&#160;protected]</a>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const WA = "221786033526";
+const FB = "https://www.facebook.com/share/19D6AxQTo8/";
+
+const services = [
+  {
+    icon: "📂", cls: "ic-teal",
+    title: "Assistance Précomptable",
+    sub: "Organisation & collecte de documents",
+    desc: "Nous collectons, classons et organisons vos pièces comptables pour vous faire gagner du temps et simplifier votre gestion au quotidien.",
+    items: [
+      "Collecte et classement des factures et reçus",
+      "Organisation chronologique des pièces justificatives",
+      "Rapprochement et vérification des documents de caisse",
+      "Préparation mensuelle de votre dossier comptable",
+      "Saisie et archivage numérique des documents"
+    ]
+  },
+  {
+    icon: "🗂️", cls: "ic-teal",
+    title: "Appui aux Obligations Fiscales",
+    sub: "Collecte & suivi de vos documents fiscaux",
+    desc: "Nous rassemblons et organisons tous vos documents nécessaires à vos obligations fiscales et assurons le suivi de vos échéances importantes.",
+    items: [
+      "Collecte des pièces justificatives pour la TVA",
+      "Suivi du calendrier fiscal et des dates limites",
+      "Constitution du dossier de déclaration annuelle",
+      "Archivage sécurisé de vos documents fiscaux",
+      "Liaison administrative avec les services concernés"
+    ]
+  },
+  {
+    icon: "🏛️", cls: "ic-blue",
+    title: "Démarches Administratives",
+    sub: "Formalités & dossiers officiels",
+    desc: "Nous prenons en charge toutes vos formalités administratives auprès des services de l'État et autres organismes publics.",
+    items: [
+      "Constitution du dossier de création d'entreprise (RCCM, NINEA)",
+      "Suivi des demandes d'immatriculation",
+      "Dépôt et retrait de documents officiels",
+      "Légalisation et apostille de documents",
+      "Suivi et relance des dossiers en cours"
+    ]
+  },
+  {
+    icon: "🚗", cls: "ic-red",
+    title: "Assurance Auto",
+    sub: "Souscription & gestion de contrats",
+    desc: "Nous vous accompagnons dans la souscription et la gestion de votre assurance automobile pour une couverture adaptée à vos besoins.",
+    items: [
+      "Comparaison des offres d'assurance disponibles",
+      "Assistance à la souscription tous risques ou au tiers",
+      "Constitution du dossier sinistre",
+      "Suivi des remboursements et indemnisations",
+      "Renouvellement et mise à jour de contrats"
+    ]
+  },
+  {
+    icon: "🏠", cls: "ic-teal",
+    title: "Gestion Immobilière",
+    sub: "Location & suivi de patrimoine",
+    desc: "Nous accompagnons propriétaires et locataires dans toutes les démarches administratives liées à la gestion de leurs biens immobiliers.",
+    items: [
+      "Recherche et mise en relation pour la location",
+      "Rédaction et suivi de contrats de bail",
+      "Encaissement et quittancement des loyers",
+      "Suivi administratif des travaux et réparations",
+      "Gestion des relations propriétaire-locataire"
+    ]
+  },
+  {
+    icon: "💻", cls: "ic-blue",
+    title: "Formation Informatique",
+    sub: "Bureautique & outils numériques",
+    desc: "Des formations pratiques pour maîtriser les outils numériques essentiels à votre activité, adaptées aux entrepreneurs et PME sénégalaises.",
+    items: [
+      "Word, Excel, PowerPoint (tous niveaux)",
+      "Initiation à l'informatique et à internet",
+      "Logiciels de facturation et de gestion",
+      "Email professionnel et outils collaboratifs",
+      "Préparation à la facturation électronique"
+    ]
+  },
+  {
+    icon: "🖨️", cls: "ic-red",
+    title: "Reprographie & Documents",
+    sub: "Photocopie · Scanner · Impression · Plastification",
+    desc: "Un service rapide et professionnel pour tous vos besoins en reproduction, numérisation et traitement de documents.",
+    items: [
+      "Photocopie noir & blanc et couleur",
+      "Scan et numérisation haute qualité",
+      "Impression de documents et formulaires",
+      "Plastification de cartes et documents",
+      "Reliure et mise en forme de dossiers"
+    ]
+  }
+];
+
+const grid = document.getElementById('servicesGrid');
+
+services.forEach(s => {
+  const waMsg = encodeURIComponent(`Bonjour RKservices, je suis intéressé(e) par votre service : "${s.title}". Pouvez-vous me donner plus d'informations ?`);
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="card-top">
+      <div class="card-icon ${s.cls}">${s.icon}</div>
+      <div>
+        <div class="card-title">${s.title}</div>
+        <div class="card-sub">${s.sub}</div>
+      </div>
+    </div>
+    <div class="card-arrow">▼</div>
+    <div class="card-sep"></div>
+    <div class="card-detail">
+      <p class="card-desc">${s.desc}</p>
+      <div class="detail-list">
+        ${s.items.map(it => `<div class="detail-item">${it}</div>`).join('')}
+      </div>
+      <div class="card-btns">
+        <a class="cbtn-wa" href="https://wa.me/${WA}?text=${waMsg}" target="_blank">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+        <a class="cbtn-fb" href="${FB}" target="_blank">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          F
